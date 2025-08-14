@@ -1,30 +1,59 @@
-# Code Review Notebook
+# Code Review: GPT-4o vs Qwen3-Coder-480B-A35B-Instruct — A RAG-based Comparison
 
-This repository contains a Jupyter Notebook, `Code Review.ipynb`, which demonstrates how to perform AI-assisted code review. It integrates with APIs (e.g., OpenAI, StackExchange) to analyze code, search for related discussions, and generate contextual feedback.
+This project compares OpenAI GPT-4o and Qwen3-Coder-480B-A35B-Instruct:novita on their ability to perform code reviews.
+The evaluation is done using a Retrieval-Augmented Generation (RAG) setup to provide both models with relevant context from Stack Exchange discussions before generating their reviews.
 
-## Features
+## Overview
 
-- AI-assisted code review workflow in Jupyter.
-- Automatic extraction of semantic keywords from code.
-- RAG : StackOverflow search with intelligent fallback keywords.
-- Context enrichment for LLM prompts.
+The goal of this project was to:
 
-## Prerequisites
+- Feed real developer questions and answers from Stack Exchange to both models.
 
-- Python 3.9 or newer.
-- Jupyter Lab or Jupyter Notebook.
-- API keys for any services you plan to use 
-- OPENAI_API_KEY=your_openai_api_key
+- Ask them to perform a code review for a given piece of Python code.
 
-## Workflow
-The notebook follows this process:
+- Compare their outputs across multiple evaluation aspects (problem framing, edge-case coverage, performance, security, etc.).
 
-- Code Analysis – Extracts keywords and intent from the input code.
+The experiment helps answer:
 
-- StackOverflow – StackOverflow is the RAG
+- "Which LLM produces a more useful and well-rounded code review in a realistic, context-rich environment?"
 
-- Fallback Search – Uses semantic fallback keywords if no results found.
+## Tech stack
 
-- Prompt Composition – Formats the search results and code into a review prompt.
+- Python 3
 
-- LLM Review – Sends the prompt to an LLM (e.g., OpenAI) and returns feedback.
+- RAG pipeline using:
+
+Stack Exchange API (to fetch relevant Q&A context)
+
+Simple retrieval and prompt construction
+
+Models tested:
+
+- gpt-4o (via OpenAI API)
+
+- Qwen/Qwen3-Coder-480B-A35B-Instruct:novita (via Hugging Face Inference API)
+
+Jupyter Notebook for orchestration, experimentation, and analysis.
+
+## Experiment Methodology
+1. Data Retrieval
+
+- Query Stack Exchange API for related discussions based on the problem domain.
+
+- Extract and preprocess relevant text for context.
+
+2. Prompt Construction
+
+- Build a prompt combining:
+
+    Retrieved context from Stack Exchange
+
+    The original code snippet
+
+    Clear review instructions
+
+3. Model Execution
+
+- Run the prompt through GPT-4o (OpenAI API).
+
+- Run the same prompt through Qwen3-Coder-480B-A35B-Instruct (Hugging Face API).
